@@ -11,9 +11,9 @@ use e2e::Modes;
 use e2e::server::LocalJmap;
 use e2e::{REJECTED, Sandbox, TOKEN};
 
-const INTRO: &str = "blorp needs a Fastmail API token. Create one in Fastmail under \
-Settings, Privacy & Security, Connected apps & API tokens, with read-only access \
-and the Email scope only.";
+const INTRO: &str = "blorp needs a Fastmail API token. Create one in Fastmail under Settings,
+Privacy & Security, Connected apps & API tokens, with the Email scope only and
+without read-only access. blorp needs write access to mail to archive threads.";
 
 fn stored() -> String {
     format!("Stored the API token for kim@example.invalid in {KEYRING}.")
@@ -58,7 +58,7 @@ async fn with_no_token_blorp_runs_setup_then_opens_the_inbox() {
         .position(|row| row == "API token:")
         .expect("the prompt row");
     assert_eq!(rows[prompt + 1], stored(), "a line break follows Enter");
-    assert!(rows.join("").contains(INTRO), "{rows:#?}");
+    assert!(rows.join("\n").contains(INTRO), "{rows:#?}");
     assert!(!blorp.output().contains(TOKEN), "the token was shown");
 }
 

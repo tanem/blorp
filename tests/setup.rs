@@ -149,9 +149,9 @@ fn session_url(server: &MockServer) -> String {
     format!("{}/jmap/session", server.uri())
 }
 
-const INTRO: &str = "blorp needs a Fastmail API token. Create one in Fastmail under \
-Settings, Privacy & Security, Connected apps & API tokens, with read-only access \
-and the Email scope only.\n";
+const INTRO: &str = "blorp needs a Fastmail API token. Create one in Fastmail under Settings,
+Privacy & Security, Connected apps & API tokens, with the Email scope only and
+without read-only access. blorp needs write access to mail to archive threads.\n";
 
 #[tokio::test]
 async fn setup_checks_the_token_then_stores_it_and_names_the_account() {
