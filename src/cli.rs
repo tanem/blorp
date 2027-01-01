@@ -425,9 +425,9 @@ pub async fn setup(
     store.reachable()?;
     writeln!(
         out,
-        "blorp needs a Fastmail API token. Create one in Fastmail under \
-         Settings, Privacy & Security, Connected apps & API tokens, with \
-         read-only access and the Email scope only."
+        "blorp needs a Fastmail API token. Create one in Fastmail under Settings,\n\
+         Privacy & Security, Connected apps & API tokens, with the Email scope only and\n\
+         without read-only access. blorp needs write access to mail to archive threads."
     )?;
     out.flush()?;
     let mut typed = prompt
